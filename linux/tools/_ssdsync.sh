@@ -4,6 +4,10 @@
 # Sync /home across drives
 #
 
+BKPPART=sda5
+MNTPART=/tmp/${BKPPART}
+
+
 RED='\033[1;31m'
 GREEN='\033[1;32m'
 NC='\033[0m' # No Color
@@ -19,7 +23,7 @@ function print()
 # ------------------------------------------------------------------------
 
 if [ "$EUID" -ne 0 ]
-  then echo "Please run as root"
+  then echo "Must run as root"
   exit 1
 fi
 
@@ -33,18 +37,20 @@ echo "Last successful run:"
 ls -l "$0"
 
 
-mkdir /tmp/sda5
-mount -t auto /dev/sda5 /tmp/sda5
-if [ ! -d "/tmp/sda5/home" ]; then
-  echo "/tmp/sda5/home does not exist."
+mkdir ${MNTPART} || exit 1
+mount -t auto /dev/${BKPPART} ${MNTPART} || exit 1
+if [ ! -d "${MNTPART}/home" ]; then
+  echo "${MNTPART}/home does not exist."
   exit 1
 fi
 
-rsync -avzuxHAX /home/ /tmp/sda5/home/
+rsync -avzuxHAX --delete /home/ ${MNTPART}/home/
 
-umount /tmp/sda5
+umount ${MNTPART}
 
 # timestamp last good run
 if [ -f "$0" ]; then
   touch "$0"
+  ls -l "$0"
+  echo "Done"
 fi
