@@ -33,6 +33,7 @@ ms-vscode.remote-server
 rdebugger.r-debugger
 reditorsupport.r
 reditorsupport.r-syntax
+saoudrizwan.claude-dev
 twxs.cmake
 yzhang.markdown-all-in-one
 zaaack.markdown-editor
