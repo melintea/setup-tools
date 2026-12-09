@@ -5,3 +5,11 @@ Cleanup
 - PETG 240
 - PLA  200
 - TPU  230
+
+https://wiki.sovol3d.com/en/SV07
+
+To add Sovol SV07 files to Cura, place SV07.def.json in Cura’s resources/definitions folder and SV07_extruder_0.def.json in resources/extruders, then restart Cura and add the SV07 as a non-networked printer. On macOS, these folders are inside the Cura app at Contents/MacOS/share/cura/resources/; on other systems, use Cura’s installation resources folder.
+
+On Linux, put SV07_extruder_0.def.json here: ~/.local/share/cura/<Cura-version>/extruders/
+Put SV07.def.json in Cura’s user definitions folder: ~/.local/share/cura/<Cura-version>/definitions/
+

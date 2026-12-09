@@ -1,5 +1,8 @@
 #!/bin/bash
 
-pushd ~/bin/cura-squashfs-root
-./AppRun
-popd
+~/bin/UltiMaker-Cura-5.14.0-linux-X64.AppImage
+
+## 5.7 + ubuntu 24
+#pushd ~/bin/cura-squashfs-root
+#./AppRun
+#popd
