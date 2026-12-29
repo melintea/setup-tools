@@ -16,3 +16,7 @@ fi
 
 export LS_COLORS="ow=01;90:di=01;100" 
 
+# Wayloand + root
+# - sudo -EH xxx ($WAYLAND_DISPLAY, $XDG_RUNTIME_DIR); or:
+# - /etc/sudoers: Defaults env_keep += "WAYLAND_DISPLAY  XDG_RUNTIME_DIR  DISPLAY  XAUTHORITY"
+
