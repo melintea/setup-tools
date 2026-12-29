@@ -1,0 +1,6 @@
+#!/bin/bash
+
+if [[ ! "$OSTYPE" =~ "cygwin" ]]; then
+    return 0
+fi
+
